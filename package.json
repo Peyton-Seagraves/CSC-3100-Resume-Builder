@@ -1,0 +1,27 @@
+{
+  "name": "csc-3100-resume-builder",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/Peyton-Seagraves/CSC-3100-Resume-Builder#readme",
+  "bugs": {
+    "url": "https://github.com/Peyton-Seagraves/CSC-3100-Resume-Builder/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Peyton-Seagraves/CSC-3100-Resume-Builder.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@google/genai": "^1.51.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "sqlite3": "^6.0.1"
+  }
+}

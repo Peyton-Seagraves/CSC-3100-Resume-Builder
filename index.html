@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder</title>
+    <link rel="stylesheet" href="js/bootstrap.min.css"></link>
+</head>
+<body>
+    <h1 class="text-center mt-5">Resume Builder</h1>
+    <div class="col-12 d-flex justify-content-center mt-5">
+        <!--Jobs-->
+        <div class="card col-11 col-md-4 col-lg-3" id="divJobs">
+            <div class="card-body">
+                <h2 class="col-12 text-center my-5">Add Jobs</h2>
+                <form>
+                    <input class="form-control" id="txtJob" type="text" placeholder="Job Title" aria-label="Job Title">
+                    <input class="form-control my-1" id="txtResponsibilities" type="text" placeholder="Responsibilities" aria-label="Responsibilities">
+                    <input class="form-control" id="txtDate" type="text" placeholder="Date Start - Date End" aria-label="Dates worked">
+                    <button class="btn btn-secondary mt-4 col-12" type="button" id="btnNewJob">Add Job</button>
+                    <button class="btn btn-primary mt-4 col-12" type="button" id="btnNextJob">Next</button>
+                </form>
+            </div>
+        </div>
+
+        <!--Education-->
+        <div class="card col-11 col-md-4 col-lg-3 d-none" id="divEducation">
+            <div class="card-body">
+                <h2 class="col-12 text-center my-5">Add Education</h2>
+                <form>
+                    <input class="form-control" id="txtSchool" type="text" placeholder="School" aria-label="School">
+                    <input class="form-control mt-1" id="txtDegree" type="text" placeholder="Degree" aria-label="Degree">
+                    <input class="form-control my-1" id="numGPA" type="number" placeholder="GPA" aria-label="GPA">
+                    <input class="form-control" id="txtEducationDate" type="text" placeholder="Date Start - Date End" aria-label="Dates at School">
+                    <button class="btn btn-secondary mt-4 col-12" type="button" id="btnNewSchool">Add School</button>
+                    <button class="btn btn-secondary mt-4 col-12" type="button" id="btnBackEducation">Back</button>
+                    <button class="btn btn-primary mt-4 col-12" type="button" id="btnNextSchool">Next</button>
+                </form>
+            </div>
+        </div>
+
+        <!--Skills-->
+        <div class="card col-11 col-md-4 col-lg-3 d-none" id="divSkills">
+            <div class="card-body">
+                <h2 class="col-12 text-center my-5">Add Skills</h2>
+                <form>
+                    <input class="form-control" id="txtSkill" type="text" placeholder="Skill" aria-label="Skill">
+                    <button class="btn btn-secondary mt-4 col-12" type="button" id="btnNewSkill">Add Skill</button>
+                    <button class="btn btn-secondary mt-4 col-12" type="button" id="btnBackSkill">Back</button>
+                    <button class="btn btn-primary mt-4 col-12" type="button" id="btnNextSkill">Next</button>
+                </form>
+            </div>
+        </div>
+
+        <!--Awards-->
+        <div class="card col-11 col-md-4 col-lg-3 d-none" id="divAwards">
+            <div class="card-body">
+                <h2 class="col-12 text-center my-5">Add Awards/Honors</h2>
+                <form>
+                    <input class="form-control" id="txtAward" type="text" placeholder="Award" aria-label="Award">
+                    <input class="form-control mt-1" id="txtAwardDate" type="text" placeholder="Date Awarded" aria-label="Date Awarded">
+                    <button class="btn btn-secondary mt-4 col-12" type="button" id="btnNewAward">Add Award</button>
+                    <button class="btn btn-secondary mt-4 col-12" type="button" id="btnBackAward">Back</button>
+                    <button class="btn btn-primary mt-4 col-12" type="button" id="btnNextAward">Next</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card col-11 col-md-4 col-lg-3 d-none" id="divReview">
+            <div class="card-body">
+                <h2 class="col-12 text-center my-5">Review</h2>
+                <form>
+                    <button class="btn btn-secondary mt-4 col-12" type="button" id="btnReviewJob">Back to Jobs</button>
+                    <button class="btn btn-primary mt-4 col-12" type="button" id="btnReviewEducation">Back to Education</button>
+                    <button class="btn btn-secondary mt-4 col-12" type="button" id="btnReviewSkill">Back to Skills</button>
+                    <button class="btn btn-primary mt-4 col-12" type="button" id="btnReviewAward">Back to Awards</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+    
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/sweetalert2@11.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
