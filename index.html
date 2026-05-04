@@ -1,85 +1,225 @@
+<!--Builder view was mostly made by me, while Navbar, Preview View, the Customize section, and Styling were AI-->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resume Builder</title>
-    <link rel="stylesheet" href="js/bootstrap.min.css"></link>
+    <title>Peyton's Resume Workshop</title>
+    <link rel="stylesheet" href="js/bootstrap.min.css">
 </head>
-<body>
-    <h1 class="text-center mt-5">Resume Builder</h1>
-    <div class="col-12 d-flex justify-content-center mt-5">
-        <!--Jobs-->
-        <div class="card col-11 col-md-4 col-lg-3" id="divJobs">
-            <div class="card-body">
-                <h2 class="col-12 text-center my-5">Add Jobs</h2>
-                <form>
-                    <input class="form-control" id="txtJob" type="text" placeholder="Job Title" aria-label="Job Title">
-                    <input class="form-control my-1" id="txtResponsibilities" type="text" placeholder="Responsibilities" aria-label="Responsibilities">
-                    <input class="form-control" id="txtDate" type="text" placeholder="Date Start - Date End" aria-label="Dates worked">
-                    <button class="btn btn-secondary mt-4 col-12" type="button" id="btnNewJob">Add Job</button>
-                    <button class="btn btn-primary mt-4 col-12" type="button" id="btnNextJob">Next</button>
-                </form>
+<body class="bg-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark bg-dark px-4 sticky-top">
+        <span class="navbar-brand fw-light">Peyton's Resume Workshop</span>
+        <div class="d-flex gap-2 align-items-center">
+            <!-- Builder view nav -->
+            <div id="navBuilder">
+                <button class="btn btn-outline-light btn-sm" onclick="showPreview()"> Preview Resume</button>
+                <button class="btn btn-outline-light btn-sm" onclick="showAttribution()"> Libraries Used</button>
+            </div>
+            <!-- Preview view nav -->
+            <div id="navPreview" class="d-none d-flex gap-2">
+                <button class="btn btn-outline-light btn-sm" onclick="showBuilder()">← Back to Editor</button>
+                <button class="btn btn-outline-light btn-sm" onclick="window.print()">Print</button>
+                <button class="btn btn-outline-info btn-sm" id="btnAiReview" onclick="getAiReview()" disabled>✦ AI Review</button>
             </div>
         </div>
+    </nav>
 
-        <!--Education-->
-        <div class="card col-11 col-md-4 col-lg-3 d-none" id="divEducation">
-            <div class="card-body">
-                <h2 class="col-12 text-center my-5">Add Education</h2>
-                <form>
-                    <input class="form-control" id="txtSchool" type="text" placeholder="School" aria-label="School">
-                    <input class="form-control mt-1" id="txtDegree" type="text" placeholder="Degree" aria-label="Degree">
-                    <input class="form-control my-1" id="numGPA" type="number" placeholder="GPA" aria-label="GPA">
-                    <input class="form-control" id="txtEducationDate" type="text" placeholder="Date Start - Date End" aria-label="Dates at School">
-                    <button class="btn btn-secondary mt-4 col-12" type="button" id="btnNewSchool">Add School</button>
-                    <button class="btn btn-secondary mt-4 col-12" type="button" id="btnBackEducation">Back</button>
-                    <button class="btn btn-primary mt-4 col-12" type="button" id="btnNextSchool">Next</button>
-                </form>
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!--  BUILDER VIEW                                           -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <div id="viewBuilder">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-7 col-lg-5">
+
+                    <!-- Jobs -->
+                    <div id="divJobs">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                                <span class="fw-semibold">Add Jobs</span>
+                                <span class="badge bg-secondary">Step 1 of 4</span>
+                            </div>
+                            <div class="card-body p-4">
+                                <p class="text-muted small mb-3">Enter each position you've held and click <strong>Add Job</strong>. Click <strong>Next</strong> when done.</p>
+                                <input class="form-control mb-2" id="txtJob"              type="text"   placeholder="Job Title"            aria-label="Job Title">
+                                <input class="form-control mb-2" id="txtResponsibilities" type="text"   placeholder="Responsibilities"      aria-label="Responsibilities">
+                                <input class="form-control mb-3" id="txtDate"             type="text"   placeholder="Date Start – Date End" aria-label="Dates worked">
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-outline-secondary" type="button" id="btnNewJob">+ Add Job</button>
+                                    <button class="btn btn-dark"              type="button" id="btnNextJob">Next →</button>
+                                </div>
+                            </div>
+                        </div>
+                        <br />
+                        <p class="text-muted small mb-3">If you want to use your own API key, input it here.</p>
+                        <input class="form-control mb-2" id="txtAPIKey" type="text" placeholder="API Key" aria-label="API Key">
+                        <button class="btn btn-dark" type="button" id="btnAPI">Submit</button>
+                    </div>
+
+                    <!-- Education -->
+                    <div id="divEducation" class="d-none">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                                <span class="fw-semibold">Add Education</span>
+                                <span class="badge bg-secondary">Step 2 of 4</span>
+                            </div>
+                            <div class="card-body p-4">
+                                <p class="text-muted small mb-3">Enter each school you've attended and click <strong>Add School</strong>. Click <strong>Next</strong> when done.</p>
+                                <input class="form-control mb-2" id="txtSchool"        type="text"   placeholder="School"               aria-label="School">
+                                <input class="form-control mb-2" id="txtDegree"        type="text"   placeholder="Degree"               aria-label="Degree">
+                                <input class="form-control mb-2" id="numGPA"           type="number" placeholder="GPA"                  aria-label="GPA">
+                                <input class="form-control mb-3" id="txtEducationDate" type="text"   placeholder="Date Start – Date End" aria-label="Dates at School">
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-outline-secondary" type="button" id="btnNewSchool">+ Add School</button>
+                                    <button class="btn btn-outline-dark"      type="button" id="btnBackEducation">← Back</button>
+                                    <button class="btn btn-dark"              type="button" id="btnNextSchool">Next →</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skills -->
+                    <div id="divSkills" class="d-none">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                                <span class="fw-semibold">Add Skills</span>
+                                <span class="badge bg-secondary">Step 3 of 4</span>
+                            </div>
+                            <div class="card-body p-4">
+                                <p class="text-muted small mb-3">Enter each skill and click <strong>Add Skill</strong>. Click <strong>Next</strong> when done.</p>
+                                <input class="form-control mb-3" id="txtSkill" type="text" placeholder="Skill" aria-label="Skill">
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-outline-secondary" type="button" id="btnNewSkill">+ Add Skill</button>
+                                    <button class="btn btn-outline-dark"      type="button" id="btnBackSkill">← Back</button>
+                                    <button class="btn btn-dark"              type="button" id="btnNextSkill">Next →</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Awards -->
+                    <div id="divAwards" class="d-none">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                                <span class="fw-semibold">Add Awards &amp; Honors</span>
+                                <span class="badge bg-secondary">Step 4 of 5</span>
+                            </div>
+                            <div class="card-body p-4">
+                                <p class="text-muted small mb-3">Enter each award and click <strong>Add Award</strong>. Click <strong>Next</strong> when done.</p>
+                                <input class="form-control mb-2" id="txtAward"     type="text" placeholder="Award"        aria-label="Award">
+                                <input class="form-control mb-3" id="txtAwardDate" type="text" placeholder="Date Awarded" aria-label="Date Awarded">
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-outline-secondary" type="button" id="btnNewAward">+ Add Award</button>
+                                    <button class="btn btn-outline-dark"      type="button" id="btnBackAward">← Back</button>
+                                    <button class="btn btn-dark"              type="button" id="btnNextAward">Next →</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Customize -->
+                    <div id="divCustomize" class="d-none">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                                <span class="fw-semibold">Customize Resume</span>
+                                <span class="badge bg-secondary">Step 5 of 5</span>
+                            </div>
+                            <div class="card-body p-4">
+                                <p class="text-muted small mb-3">Choose which items to include on your resume.</p>
+                                <div id="customizeLoading" class="text-center py-3">
+                                    <div class="spinner-border spinner-border-sm text-secondary" role="status"></div>
+                                    <span class="text-muted small ms-2">Loading your data…</span>
+                                </div>
+                                <div id="customizeLists" class="d-none">
+                                    <p class="fw-semibold small mb-1">Jobs</p>
+                                    <div id="checkJobs" class="mb-3"></div>
+                                    <p class="fw-semibold small mb-1">Education</p>
+                                    <div id="checkEducation" class="mb-3"></div>
+                                    <p class="fw-semibold small mb-1">Skills</p>
+                                    <div id="checkSkills" class="mb-3"></div>
+                                    <p class="fw-semibold small mb-1">Awards</p>
+                                    <div id="checkAwards" class="mb-3"></div>
+                                </div>
+                                <div class="d-grid gap-2 mt-2">
+                                    <button class="btn btn-outline-dark"      type="button" id="btnBackCustomize">← Back</button>
+                                    <button class="btn btn-dark"              type="button" id="btnNextCustomize">Next →</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review -->
+                    <div id="divReview" class="d-none">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                                <span class="fw-semibold">Review &amp; Export</span>
+                                <span class="badge bg-success">Done ✓</span>
+                            </div>
+                            <div class="card-body p-4">
+                                <p class="text-muted small mb-3">Go back to any section to make changes, or preview your finished resume.</p>
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-outline-secondary" type="button" id="btnReviewJob">← Edit Jobs</button>
+                                    <button class="btn btn-outline-secondary" type="button" id="btnReviewEducation">← Edit Education</button>
+                                    <button class="btn btn-outline-secondary" type="button" id="btnReviewSkill">← Edit Skills</button>
+                                    <button class="btn btn-outline-secondary" type="button" id="btnReviewAward">← Edit Awards</button>
+                                    <hr class="my-1">
+                                    <button class="btn btn-dark" onclick="showPreview()">Preview Resume</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
             </div>
         </div>
-
-        <!--Skills-->
-        <div class="card col-11 col-md-4 col-lg-3 d-none" id="divSkills">
-            <div class="card-body">
-                <h2 class="col-12 text-center my-5">Add Skills</h2>
-                <form>
-                    <input class="form-control" id="txtSkill" type="text" placeholder="Skill" aria-label="Skill">
-                    <button class="btn btn-secondary mt-4 col-12" type="button" id="btnNewSkill">Add Skill</button>
-                    <button class="btn btn-secondary mt-4 col-12" type="button" id="btnBackSkill">Back</button>
-                    <button class="btn btn-primary mt-4 col-12" type="button" id="btnNextSkill">Next</button>
-                </form>
-            </div>
-        </div>
-
-        <!--Awards-->
-        <div class="card col-11 col-md-4 col-lg-3 d-none" id="divAwards">
-            <div class="card-body">
-                <h2 class="col-12 text-center my-5">Add Awards/Honors</h2>
-                <form>
-                    <input class="form-control" id="txtAward" type="text" placeholder="Award" aria-label="Award">
-                    <input class="form-control mt-1" id="txtAwardDate" type="text" placeholder="Date Awarded" aria-label="Date Awarded">
-                    <button class="btn btn-secondary mt-4 col-12" type="button" id="btnNewAward">Add Award</button>
-                    <button class="btn btn-secondary mt-4 col-12" type="button" id="btnBackAward">Back</button>
-                    <button class="btn btn-primary mt-4 col-12" type="button" id="btnNextAward">Next</button>
-                </form>
-            </div>
-        </div>
-
-        <div class="card col-11 col-md-4 col-lg-3 d-none" id="divReview">
-            <div class="card-body">
-                <h2 class="col-12 text-center my-5">Review</h2>
-                <form>
-                    <button class="btn btn-secondary mt-4 col-12" type="button" id="btnReviewJob">Back to Jobs</button>
-                    <button class="btn btn-primary mt-4 col-12" type="button" id="btnReviewEducation">Back to Education</button>
-                    <button class="btn btn-secondary mt-4 col-12" type="button" id="btnReviewSkill">Back to Skills</button>
-                    <button class="btn btn-primary mt-4 col-12" type="button" id="btnReviewAward">Back to Awards</button>
-                </form>
-            </div>
-        </div>
-
     </div>
-    
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!--  PREVIEW VIEW                                           -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <div id="viewPreview" class="d-none">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-8">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-5" id="resume-content">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Review Offcanvas -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="aiOffcanvas" aria-labelledby="aiOffcanvasLabel">
+        <div class="offcanvas-header bg-dark text-white">
+            <h5 class="offcanvas-title" id="aiOffcanvasLabel">✦ Gemini AI Resume Review</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div id="ai-loading" class="text-center py-4 d-none">
+                <div class="spinner-border text-secondary mb-3" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="text-muted small">Gemini is reviewing your resume…</p>
+            </div>
+            <div id="ai-content"></div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 999">
+        <div id="liveToast" class="toast align-items-center text-bg-dark border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" id="toastMsg"></div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
     <script src="js/bootstrap.bundle.min.js"></script>
     <script src="js/sweetalert2@11.js"></script>
     <script src="js/app.js"></script>
